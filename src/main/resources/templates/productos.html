@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - FERROSTOCK</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .contenedor {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #243447;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ca6f1e;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #243447;
+            color: white;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-top: 20px;
+            color: #243447;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Gestión de productos</h1>
+    <p>Registro y consulta de productos de FERROSTOCK.</p>
+
+    <h2>Registrar producto</h2>
+
+    <form th:action="@{/productos/guardar}" method="post">
+
+        <input type="text"
+               name="nombre"
+               placeholder="Nombre del producto"
+               required>
+
+        <input type="text"
+               name="descripcion"
+               placeholder="Descripción">
+
+        <input type="number"
+               step="0.01"
+               min="0.01"
+               name="precio"
+               placeholder="Precio"
+               required>
+
+        <input type="number"
+               min="0"
+               name="stock"
+               placeholder="Stock"
+               required>
+
+        <select name="idCategoria" required>
+            <option value="">Seleccionar categoría</option>
+
+            <option th:each="categoria : ${categorias}"
+                    th:value="${categoria.idCategoria}"
+                    th:text="${categoria.nombre}">
+            </option>
+        </select>
+
+        <button type="submit">Guardar producto</button>
+
+    </form>
+
+    <h2>Productos registrados</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="producto : ${productos}">
+                <td th:text="${producto.idProducto}"></td>
+                <td th:text="${producto.nombre}"></td>
+                <td th:text="${producto.descripcion}"></td>
+                <td th:text="${producto.precio}"></td>
+                <td th:text="${producto.stock}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(productos)}">
+                <td colspan="5">No hay productos registrados.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a class="volver" href="/dashboard">
+        Volver al panel principal
+    </a>
+
+</div>
+
+</body>
+</html>

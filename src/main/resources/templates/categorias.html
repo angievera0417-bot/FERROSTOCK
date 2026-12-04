@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías - FERROSTOCK</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .contenedor {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 { color: #243447; }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #243447;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+
+    <h1>Gestión de categorías</h1>
+    <p>Registro y consulta de categorías de FERROSTOCK.</p>
+
+    <h2>Registrar categoría</h2>
+
+    <form th:action="@{/categorias/guardar}" method="post">
+        <input type="text" name="nombre"
+               placeholder="Nombre de la categoría" required>
+
+        <input type="text" name="descripcion"
+               placeholder="Descripción">
+
+        <button type="submit">Guardar categoría</button>
+    </form>
+
+    <h2>Categorías registradas</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="categoria : ${categorias}">
+                <td th:text="${categoria.idCategoria}"></td>
+                <td th:text="${categoria.nombre}"></td>
+                <td th:text="${categoria.descripcion}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(categorias)}">
+                <td colspan="3">No hay categorías registradas.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/dashboard">Volver al panel principal</a>
+
+</div>
+</body>
+</html>
